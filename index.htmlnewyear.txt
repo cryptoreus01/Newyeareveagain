@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NYE 2025 • Private Invite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1a1a2e, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+.card {
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.08);
+  padding: 35px;
+  border-radius: 18px;
+  text-align: center;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 0 0 40px rgba(255,255,255,0.1);
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+#msg {
+  margin-top: 15px;
+  color: #ff4d4d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🎆 New Year Eve 2025</h1>
+  <p>Private Invitation Only</p>
+  <p id="status">Verifying invite…</p>
+  <p id="msg"></p>
+</div>
+
+<script>
+const validInvites = [
+  "NYE-A1X9",
+  "NYE-B7Q2",
+  "NYE-K9M4",
+  "NYE-Z3R8"
+];
+
+const urlParams = new URLSearchParams(window.location.search);
+const invite = urlParams.get("invite");
+
+if (validInvites.includes(invite)) {
+  setTimeout(() => {
+    window.location.href = "party.html";
+  }, 1800);
+} else {
+  document.getElementById("status").innerText = "❌ Access Denied";
+  document.getElementById("msg").innerText = "This invitation is not valid.";
+}
+</script>
+
+</body>
+</html>
